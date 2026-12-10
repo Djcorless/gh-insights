@@ -28,5 +28,6 @@ If you are developing a production application, we recommend enabling type-aware
   }
 }
 ```
-
+Main JS: 837.99 kB, 243.66 kB gzipped
+CSS: 18.53 kB, 4.43 kB gzipped
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

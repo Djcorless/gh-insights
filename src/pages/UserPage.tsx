@@ -31,7 +31,10 @@ export default function UserPage() {
 
       {user.isPending && <ProfileHeaderSkeleton />}
       {user.isError && (
-        <ErrorMessage message={user.error.message} onRetry={() => user.refetch()} />
+        <div className="space-y-4">
+          <h1 className="text-1xl font-bold">Couldn't load “{username}”</h1>
+          <ErrorMessage message={user.error.message} onRetry={() => user.refetch()} />
+        </div>
       )}
 
       {user.isSuccess && (
