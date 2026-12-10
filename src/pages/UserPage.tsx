@@ -1,4 +1,3 @@
-import Charts from "../features/charts/Charts";
 import { useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useUser } from "../hooks/useUser";
@@ -11,6 +10,8 @@ import {
   ProfileHeaderSkeleton,
 } from "../features/profile/ProfileHeader";
 import { StatCard } from "../features/profile/StatCard";
+import Charts from "../features/charts/Charts";
+import RepoTable from "../features/repos/RepoTable";
 
 export default function UserPage() {
   const { username = "" } = useParams();
@@ -24,11 +25,10 @@ export default function UserPage() {
 
   return (
     <main className="mx-auto max-w-4xl space-y-8 p-6">
-      <Link to="/" className="text-blue-700 hover:underline">
+      <Link to="/" className="text-blue-700 hover:underline dark:text-blue-400">
         ← New search
       </Link>
 
-      {/* Profile: loading / error / success */}
       {user.isPending && <ProfileHeaderSkeleton />}
       {user.isError && (
         <ErrorMessage message={user.error.message} onRetry={() => user.refetch()} />
@@ -57,15 +57,16 @@ export default function UserPage() {
               />
             </dl>
           </section>
-            {repos.isSuccess && repos.data.length > 0 && (
+
+          {repos.isSuccess && repos.data.length > 0 && (
             <section aria-labelledby="charts-heading">
-                <h2 id="charts-heading" className="mb-3 text-xl font-semibold">
+              <h2 id="charts-heading" className="mb-3 text-xl font-semibold">
                 Insights
-                </h2>
-                <Charts repos={repos.data} />
+              </h2>
+              <Charts repos={repos.data} />
             </section>
-            )}
-          {/* Repos: error / empty (table arrives in Step 7) */}
+          )}
+
           <section aria-labelledby="repos-heading">
             <h2 id="repos-heading" className="mb-3 text-xl font-semibold">
               Repositories
@@ -80,9 +81,7 @@ export default function UserPage() {
               <EmptyState message="This user has no public repositories yet." />
             )}
             {repos.isSuccess && repos.data.length > 0 && (
-              <p className="text-gray-600">
-                {repos.data.length} repositories loaded. The table comes in Step 7.
-              </p>
+              <RepoTable repos={repos.data} />
             )}
           </section>
         </>

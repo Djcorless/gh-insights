@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Makes native controls (select, scrollbars) match the theme */
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+/* Recharts draws these in fixed colors, so override them in dark mode */
+.dark .recharts-cartesian-axis-tick-value {
+  fill: #d1d5db;
+}
+.dark .recharts-cartesian-grid line {
+  stroke: #374151;
+}
+.dark .recharts-legend-item-text {
+  color: #d1d5db !important;
+}

@@ -45,23 +45,23 @@ const columns: ColumnDef<GitHubRepo>[] = [
             href={repo.html_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-blue-700 hover:underline"
+            className="font-medium text-blue-700 hover:underline dark:text-blue-400"
           >
             {repo.name}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
           {repo.fork && (
-            <span className="ml-2 rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-700">
+            <span className="ml-2 rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-700 dark:bg-gray-800 dark:text-gray-300">
               Fork
             </span>
           )}
           {repo.archived && (
-            <span className="ml-2 rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-700">
+            <span className="ml-2 rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-700 dark:bg-gray-800 dark:text-gray-300">
               Archived
             </span>
           )}
           {repo.description && (
-            <p className="mt-1 max-w-md text-sm text-gray-600">{repo.description}</p>
+            <p className="mt-1 max-w-md text-sm text-gray-600 dark:text-gray-400">{repo.description}</p>
           )}
         </div>
       );
@@ -165,7 +165,7 @@ export default function RepoTable({ repos }: { repos: GitHubRepo[] }) {
             id="repo-language"
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
-            className="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 sm:w-auto"
+            className="mt-1 w-full rounded-md border-gray-300 bg-white dark:border-gray-600 dark:bg-gray-900"
           >
             <option value="">All languages</option>
             {languages.map((lang) => (
@@ -178,7 +178,7 @@ export default function RepoTable({ repos }: { repos: GitHubRepo[] }) {
       </div>
 
       {/* Screen readers hear this update as filters change */}
-      <p aria-live="polite" className="mb-2 text-sm text-gray-600">
+      <p aria-live="polite" className="mb-2 text-sm text-gray-600 dark:text-gray-400">
         Showing {filteredCount} of {repos.length} repositories
       </p>
 
@@ -188,7 +188,7 @@ export default function RepoTable({ repos }: { repos: GitHubRepo[] }) {
           {hasFilters && (
             <button
               onClick={clearFilters}
-              className="rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50"
+              className="rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50 "
             >
               Clear filters
             </button>
@@ -200,10 +200,10 @@ export default function RepoTable({ repos }: { repos: GitHubRepo[] }) {
             role="region"
             aria-label="Repositories table"
             tabIndex={0}
-            className="overflow-x-auto rounded-lg border border-gray-200"
+            className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700"
           >
             <table className="w-full border-collapse text-left">
-              <thead className="bg-gray-50 text-sm text-gray-700">
+              <thead className="bg-gray-50 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                 {table.getHeaderGroups().map((headerGroup) => (
                   <tr key={headerGroup.id}>
                     {headerGroup.headers.map((header) => {
@@ -228,7 +228,7 @@ export default function RepoTable({ repos }: { repos: GitHubRepo[] }) {
                             <button
                               type="button"
                               onClick={header.column.getToggleSortingHandler()}
-                              className="inline-flex items-center gap-1 font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                              className="inline-flex items-center gap-1 font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-400"
                             >
                               {flexRender(header.column.columnDef.header, header.getContext())}
                               <span aria-hidden="true">
@@ -244,7 +244,7 @@ export default function RepoTable({ repos }: { repos: GitHubRepo[] }) {
                   </tr>
                 ))}
               </thead>
-              <tbody className="divide-y divide-gray-200 bg-white">
+              <tbody className="divide-y 	divide-gray-200 bg-white dark:divide-gray-700 dark:bg-gray-900">
                 {table.getRowModel().rows.map((row) => (
                   <tr key={row.id}>
                     {row.getVisibleCells().map((cell) => (
@@ -263,17 +263,17 @@ export default function RepoTable({ repos }: { repos: GitHubRepo[] }) {
               <button
                 onClick={() => setPage(currentPage - 1)}
                 disabled={!table.getCanPreviousPage()}
-                className="rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-600 dark:hover:bg-gray-800"
               >
                 Previous
               </button>
-              <span className="text-sm text-gray-700">
+              <span className="text-sm text-gray-700 dark:text-gray-300">
                 Page {currentPage} of {pageCount}
               </span>
               <button
                 onClick={() => setPage(currentPage + 1)}
                 disabled={!table.getCanNextPage()}
-                className="rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-md border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-600 dark:hover:bg-gray-800"
               >
                 Next
               </button>
