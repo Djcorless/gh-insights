@@ -1,3 +1,4 @@
+import Charts from "../features/charts/Charts";
 import { useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useUser } from "../hooks/useUser";
@@ -56,7 +57,14 @@ export default function UserPage() {
               />
             </dl>
           </section>
-
+            {repos.isSuccess && repos.data.length > 0 && (
+            <section aria-labelledby="charts-heading">
+                <h2 id="charts-heading" className="mb-3 text-xl font-semibold">
+                Insights
+                </h2>
+                <Charts repos={repos.data} />
+            </section>
+            )}
           {/* Repos: error / empty (table arrives in Step 7) */}
           <section aria-labelledby="repos-heading">
             <h2 id="repos-heading" className="mb-3 text-xl font-semibold">
