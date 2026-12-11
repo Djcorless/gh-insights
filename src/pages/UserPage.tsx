@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useUser } from "../hooks/useUser";
 import { useRepos } from "../hooks/useRepos";
@@ -10,9 +10,10 @@ import {
   ProfileHeaderSkeleton,
 } from "../features/profile/ProfileHeader";
 import { StatCard } from "../features/profile/StatCard";
-import Charts from "../features/charts/Charts";
-import RepoTable from "../features/repos/RepoTable";
 
+const Charts = lazy(() => import("../features/charts/Charts"));
+import RepoTable from "../features/repos/RepoTable";
+import { ChartsSkeleton } from "../features/charts/ChartsSkeleton";
 export default function UserPage() {
   const { username = "" } = useParams();
   const user = useUser(username);
@@ -66,7 +67,9 @@ export default function UserPage() {
               <h2 id="charts-heading" className="mb-3 text-xl font-semibold">
                 Insights
               </h2>
-              <Charts repos={repos.data} />
+              <Suspense fallback={<ChartsSkeleton />}>
+                <Charts repos={repos.data} />
+              </Suspense>
             </section>
           )}
 

@@ -28,6 +28,16 @@ If you are developing a production application, we recommend enabling type-aware
   }
 }
 ```
-Main JS: 837.99 kB, 243.66 kB gzipped
-CSS: 18.53 kB, 4.43 kB gzipped
+## Performance
+
+- **Code splitting:** the dashboard route and Recharts are lazy-loaded with
+  `React.lazy`. Initial JavaScript dropped from 243.66 kB to 91.96 kB gzipped
+  (~62% smaller), so the search page loads without downloading chart code.
+- Charts load in a separate 134 kB (gzipped) chunk, with a skeleton
+  placeholder sized to match so the layout doesn't shift.
+- TanStack Query caches responses for 5 minutes, which avoids repeat requests
+  and respects GitHub's 60-requests-per-hour unauthenticated limit.
+- Pagination caps rendered table rows at 10. For very large datasets I'd move
+  to server-side pagination or virtualization (TanStack Virtual).
+
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
